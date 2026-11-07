@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claim Submitted | Findora</title>
+    <link rel="stylesheet" th:href="@{/css/findora.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header('found')}"></div>
+
+<main class="holding">
+    <article class="holding-card">
+        <p class="eyebrow eyebrow-ink">FINDORA · CLAIM VERIFICATION</p>
+
+        <h1>Claim Submitted Successfully!</h1>
+
+        <p class="lede lede-ink">
+            Your ownership claim has been recorded and is now pending review.
+            An administrator must verify the details before approving the claim.
+        </p>
+
+        <p><strong>Status:</strong> Pending</p>
+
+        <a class="button button-brass" th:href="@{/found}">
+            Browse Found Items
+        </a>
+    </article>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

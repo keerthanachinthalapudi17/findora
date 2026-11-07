@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${heading} + ' | Findora'">Findora Items</title>
+    <link rel="stylesheet" th:href="@{/css/findora.css}">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header(${heading == 'Lost Items' ? 'lost' : 'found'})}"></div>
+
+<main class="board">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow eyebrow-ink">SRM University AP · Findora</p>
+            <h1 th:text="${heading}">Items</h1>
+        </div>
+
+        <a class="button button-brass"
+           th:href="${heading == 'Lost Items'} ? @{/report/lost} : @{/report/found}">
+            Report an Item
+        </a>
+    </div>
+
+    <div th:if="${#lists.isEmpty(items)}" class="holding-card">
+        <h2>No reports yet</h2>
+        <p>There are currently no reports in this section.</p>
+        <p>Be the first to submit a report!</p>
+    </div>
+
+    <div class="item-grid" th:unless="${#lists.isEmpty(items)}">
+
+        <article class="item-card" th:each="item : ${items}">
+
+            <div class="item-card-top">
+                <span class="status"
+                      th:classappend="${item.status == 'Lost'} ? ' is-lost' : ' is-found'"
+                      th:text="${item.status}">Lost</span>
+
+                <span class="mono" th:text="${item.reference}">FN-12345678</span>
+            </div>
+
+            <h2 th:text="${item.title}">Item name</h2>
+
+            <p class="category" th:text="${item.category}">Category</p>
+
+            <p th:text="${item.description}">Description</p>
+
+            <dl class="item-meta">
+                <div>
+                    <dt>Location</dt>
+                    <dd th:text="${item.location}">Campus location</dd>
+                </div>
+                <div>
+                    <dt>Reported</dt>
+                    <dd th:text="${item.createdAt}">Date</dd>
+                </div>
+            </dl>
+
+            <!-- Find Matches button for Lost items -->
+            <a th:if="${item.status == 'Lost'}"
+               th:href="@{/matches/{id}(id=${item.id})}"
+               class="button button-brass"
+               style="display: inline-block; margin-top: 15px;">
+                Find Matches
+            </a>
+
+            <!-- Claim button for Found items -->
+            <a th:if="${item.status == 'Found'}"
+               th:href="@{/claim/{id}(id=${item.id})}"
+               class="button button-brass"
+               style="display: inline-block; margin-top: 15px;">
+                Claim This Item
+            </a>
+
+        </article>
+
+    </div>
+
+    <p style="margin-top: 30px;">
+        <a th:href="@{/}">← Back to homepage</a>
+    </p>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script th:src="@{/js/findora.js}"></script>
+
+</body>
+</html>

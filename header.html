@@ -1,0 +1,29 @@
+<header class="site-header" th:fragment="header(active)">
+	<div class="nav-bar">
+		<a class="brand" th:href="@{/}">
+			<svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+				<rect x="1" y="1" width="34" height="34" rx="8" fill="#17232B"/>
+				<path d="M11 9.2h14.2v3.15H14.7v4.15h8.15v2.95H14.7V26.8H11V9.2z" fill="#E7D3A1"/>
+			</svg>
+			<span class="brand-text">
+				<span class="brand-name">Findora</span>
+				<span class="brand-place">SRM University AP</span>
+			</span>
+		</a>
+
+		<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+			<span class="visually-hidden">Open menu</span>
+			<span></span>
+			<span></span>
+			<span></span>
+		</button>
+
+		<nav id="site-nav" class="site-nav" aria-label="Primary">
+			<a th:href="@{/}" th:classappend="${active == 'home'} ? ' is-active' : ''">Home</a>
+			<a th:href="@{/lost}" th:classappend="${active == 'lost'} ? ' is-active' : ''">Lost Items</a>
+			<a th:href="@{/found}" th:classappend="${active == 'found'} ? ' is-active' : ''">Found Items</a>
+			<a th:href="@{/about}" th:classappend="${active == 'about'} ? ' is-active' : ''">About</a>
+			<a class="nav-login" th:href="@{/login}" th:classappend="${active == 'login'} ? ' is-active' : ''">Login</a>
+		</nav>
+	</div>
+</header>

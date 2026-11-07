@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Findora · Campus Lost and Found · SRM University AP')}"></head>
+<body>
+	<a class="skip-link" href="#content">Skip to content</a>
+	<div th:replace="~{fragments/header :: header(${active})}"></div>
+
+	<main id="content">
+		<section class="hero-wrap" aria-labelledby="hero-title">
+			<div class="hero">
+				<div class="hero-copy">
+					<p class="eyebrow">SRM University AP · Amaravati campus</p>
+					<h1 id="hero-title">A quieter way to recover what the campus misplaces.</h1>
+					<p class="lede">
+						Findora is the lost-and-found desk for SRM University AP. Report an item,
+						see what has already turned up, and follow it from a library carrel or
+						hostel lobby back to its owner.
+					</p>
+					<div class="hero-actions">
+						<a class="button button-brass" th:href="@{/report/lost}">
+							<span class="dot dot-lost" aria-hidden="true"></span>
+							Report Lost Item
+						</a>
+						<a class="button button-ghost" th:href="@{/report/found}">
+							<span class="dot dot-found" aria-hidden="true"></span>
+							Report Found Item
+						</a>
+					</div>
+					<p class="hero-meta">
+						<span th:text="${items.size()}">6</span> sample reports on the board
+						· <span th:text="${lostCount}">3</span> lost
+						· <span th:text="${foundCount}">3</span> found
+					</p>
+				</div>
+
+				<aside class="desk" aria-label="Latest report" th:if="${!items.isEmpty()}">
+					<p class="desk-label">Today’s desk</p>
+					<article class="slip">
+						<header class="slip-top">
+							<span>Claim slip</span>
+							<span class="mono" th:text="${items[0].reference}">FN-1842</span>
+						</header>
+						<h2 th:text="${items[0].title}">Matte black Dell laptop</h2>
+						<dl class="slip-details">
+							<div>
+								<dt>Status</dt>
+								<dd th:text="${items[0].status}">Lost</dd>
+							</div>
+							<div>
+								<dt>Last seen</dt>
+								<dd th:text="${items[0].location}">Central Library, Level 2</dd>
+							</div>
+							<div>
+								<dt>Campus</dt>
+								<dd>SRM University AP</dd>
+							</div>
+						</dl>
+						<p class="slip-note">Waiting for a found report with the same description.</p>
+					</article>
+					<ul class="zone-list">
+						<li>Central Library</li>
+						<li>Academic blocks</li>
+						<li>Hostels</li>
+						<li>Grounds</li>
+					</ul>
+				</aside>
+				<aside class="desk" th:if="${items.isEmpty()}">
+    <p class="desk-label">Findora desk</p>
+    <h2>No reports yet</h2>
+    <p>Be the first to report a lost or found item on campus.</p>
+</aside>
+			</div>
+		</section>
+
+		<section class="board" aria-labelledby="board-title">
+			<div class="section-heading">
+				<div>
+					<p class="eyebrow eyebrow-ink">On the board</p>
+					<h2 id="board-title">Recently reported items</h2>
+				</div>
+				<p class="section-note">
+					Practice cards for the campus preview. Live reports will replace them
+					once the database is connected.
+				</p>
+			</div>
+
+			<div class="item-grid">
+				<article class="item-card" th:each="item : ${items}">
+					<div class="item-card-top">
+						<span class="status"
+							th:classappend="${item.status == 'Lost'} ? ' is-lost' : ' is-found'"
+							th:text="${item.status}">Lost</span>
+						<span class="mono" th:text="${item.reference}">FN-1842</span>
+					</div>
+					<h3 th:text="${item.title}">Matte black Dell laptop</h3>
+					<p class="category" th:text="${item.category}">Electronics</p>
+					<dl class="item-meta">
+						<div>
+							<dt>Place</dt>
+							<dd th:text="${item.location}">Central Library, Level 2</dd>
+						</div>
+						<div>
+							<dt>Reported</dt>
+							<dd th:text="${item.reportedWhen}">2 hours ago</dd>
+						</div>
+					</dl>
+				</article>
+			</div>
+		</section>
+
+		<section class="method" id="how-it-works" aria-labelledby="method-title">
+			<div class="section-heading">
+				<div>
+					<p class="eyebrow eyebrow-ink">How Findora works</p>
+					<h2 id="method-title">From a report to a return</h2>
+				</div>
+				<p class="section-note">
+					Three steps replace the scattered notices on hostel groups and block notice boards.
+				</p>
+			</div>
+
+			<ol class="steps">
+				<li>
+					<span class="step-index">01</span>
+					<h3>Report it where it happened</h3>
+					<p>
+						Say whether the item is lost or found, name the block or ground, and
+						describe what makes it recognisable. A laptop and a water bottle should
+						never share the same vague note.
+					</p>
+				</li>
+				<li>
+					<span class="step-index">02</span>
+					<h3>Leave it on the campus board</h3>
+					<p>
+						The report sits with the other open items. Students and staff look in
+						one place — library, hostels, academic blocks, food court, and grounds —
+						instead of asking around.
+					</p>
+				</li>
+				<li>
+					<span class="step-index">03</span>
+					<h3>Return it through the desk</h3>
+					<p>
+						When a found report lines up with a lost one, the two sides arrange the
+						handover. The item goes home, and that card leaves the board.
+					</p>
+				</li>
+			</ol>
+		</section>
+	</main>
+
+	<div th:replace="~{fragments/footer :: footer}"></div>
+	<script th:src="@{/js/findora.js}"></script>
+</body>
+</html>

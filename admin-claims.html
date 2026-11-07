@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claim Reviews | Findora</title>
+    <link rel="stylesheet" th:href="@{/css/findora.css}">
+    <style>
+        .admin-page {
+            max-width: 1000px;
+            margin: 45px auto;
+            padding: 0 22px;
+        }
+
+        .claim-review {
+            background: white;
+            border: 1px solid #e5dccb;
+            border-radius: 14px;
+            padding: 22px;
+            margin: 18px 0;
+        }
+
+        .claim-status {
+            font-weight: bold;
+            color: #76551d;
+        }
+
+        .review-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .review-actions form {
+            display: inline-block;
+        }
+
+        .review-actions button {
+            cursor: pointer;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .approve {
+            background: #dcebdc;
+            color: #24552d;
+        }
+
+        .reject {
+            background: #f3dfdc;
+            color: #8a3027;
+        }
+    </style>
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header('found')}"></div>
+
+<main class="admin-page">
+    <p class="eyebrow eyebrow-ink">FINDORA · ADMINISTRATION</p>
+    <h1>Ownership Claim Reviews</h1>
+    <p class="lede lede-ink">
+        Review submitted ownership claims and make a decision.
+    </p>
+
+    <div th:if="${#lists.isEmpty(claims)}" class="holding-card">
+        <h2>No claims submitted yet</h2>
+        <p>New ownership claims will appear here.</p>
+    </div>
+
+    <article class="claim-review" th:each="claim : ${claims}">
+        <h2 th:text="${'Claim #' + claim.id}">Claim</h2>
+
+        <p><strong>Item ID:</strong>
+            <span th:text="${claim.itemId}">1</span>
+        </p>
+
+        <p><strong>Claimant:</strong>
+            <span th:text="${claim.claimantName}">Name</span>
+        </p>
+
+        <p><strong>Identifying details:</strong>
+            <span th:text="${claim.identifyingDetails}">Details</span>
+        </p>
+
+        <p><strong>Submitted:</strong>
+            <span th:text="${claim.submittedAt}">Date</span>
+        </p>
+
+        <p class="claim-status">
+            Status: <span th:text="${claim.status}">Pending</span>
+        </p>
+
+        <div class="review-actions"
+             th:if="${claim.status == 'Pending'}">
+
+            <form th:action="@{/admin/claims/{id}/{decision}(id=${claim.id},decision='approve')}"
+                  method="post">
+                <button type="submit" class="approve">Approve</button>
+            </form>
+
+            <form th:action="@{/admin/claims/{id}/{decision}(id=${claim.id},decision='reject')}"
+                  method="post">
+                <button type="submit" class="reject">Reject</button>
+            </form>
+        </div>
+    </article>
+
+    <p><a th:href="@{/}">Back to homepage</a></p>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

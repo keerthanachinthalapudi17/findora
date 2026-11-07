@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Reports | Findora</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f3eb;
+            color: #172b45;
+        }
+
+        header {
+            background: #142943;
+            color: #fff;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #e3bd78;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #e3bd78;
+        }
+
+        .container {
+            width: 86%;
+            max-width: 1100px;
+            margin: 55px auto;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #667085;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            background: #142943;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            background: #254767;
+        }
+
+        .report-card {
+            background: white;
+            border: 1px solid #e7dfd1;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 14px rgba(20, 41, 67, 0.05);
+        }
+
+        .report-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .report-card h2 {
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .reference {
+            color: #9a7138;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            background: #f3ead8;
+            color: #76521e;
+        }
+
+        .details {
+            color: #586579;
+            line-height: 1.9;
+            font-size: 14px;
+        }
+
+        .empty {
+            background: white;
+            border: 1px solid #e7dfd1;
+            border-radius: 12px;
+            padding: 55px 25px;
+            text-align: center;
+        }
+
+        .empty h2 {
+            margin-bottom: 12px;
+        }
+
+        .empty p {
+            color: #667085;
+            margin-bottom: 22px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #7a8491;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: 92%;
+                margin: 35px auto;
+            }
+
+            .welcome h1 {
+                font-size: 27px;
+            }
+
+            nav a {
+                margin-left: 0;
+                margin-right: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">FINDORA</div>
+
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/lost}">Lost Items</a>
+        <a th:href="@{/found}">Found Items</a>
+        <a th:href="@{/my-reports}">My Reports</a>
+
+        <form th:action="@{/logout}" method="post"
+              style="display:inline;">
+            <button type="submit"
+                    style="background:none;border:none;color:white;
+                    cursor:pointer;margin-left:18px;font-size:14px;">
+                Logout
+            </button>
+        </form>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h1>My Reports</h1>
+
+        <p>
+            Welcome,
+            <strong th:text="${student.fullName}">Student</strong>!
+            Manage and track the items you have reported on Findora.
+        </p>
+    </section>
+
+    <div class="actions">
+        <a th:href="@{/report/lost}" class="btn">+ Report Lost Item</a>
+        <a th:href="@{/report/found}" class="btn">+ Report Found Item</a>
+    </div>
+
+    <div th:if="${#lists.isEmpty(items)}" class="empty">
+        <h2>No reports yet</h2>
+        <p>You haven't submitted any Lost or Found reports.</p>
+        <a th:href="@{/report/lost}" class="btn">Submit Your First Report</a>
+    </div>
+
+    <div th:each="item : ${items}" class="report-card">
+
+        <div class="report-top">
+            <span class="reference"
+                  th:text="${item.reference}">FN-12345678</span>
+
+            <span class="status"
+                  th:text="${item.status}">Lost</span>
+        </div>
+
+        <h2 th:text="${item.title}">Item Name</h2>
+
+        <div class="details">
+            <p>
+                <strong>Category:</strong>
+                <span th:text="${item.category}"></span>
+            </p>
+
+            <p>
+                <strong>Description:</strong>
+                <span th:text="${item.description}"></span>
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                <span th:text="${item.location}"></span>
+            </p>
+
+            <p>
+                <strong>Colour:</strong>
+                <span th:text="${item.colour ?: 'Not specified'}"></span>
+            </p>
+
+            <p>
+                <strong>Item Date:</strong>
+                <span th:text="${item.itemDate ?: 'Not specified'}"></span>
+            </p>
+
+            <p>
+                <strong>Submitted:</strong>
+                <span th:text="${item.createdAt}"></span>
+            </p>
+        </div>
+
+        <div style="margin-top:18px;"
+             th:if="${item.status == 'Lost'}">
+            <a th:href="@{/matches/{id}(id=${item.id})}"
+               class="btn">Find Possible Matches</a>
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    © 2026 Findora | Reuniting Lost Items with Their Owners
+</footer>
+
+</body>
+</html>

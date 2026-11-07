@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claim Item | Findora</title>
+    <link rel="stylesheet" th:href="@{/css/findora.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header('found')}"></div>
+
+<main class="holding">
+    <article class="holding-card">
+        <p class="eyebrow eyebrow-ink">FINDORA · OWNERSHIP VERIFICATION</p>
+        <h1>Claim This Item</h1>
+        <p class="lede lede-ink">
+            Provide identifying details to help verify that this item belongs to you.
+        </p>
+
+        <div class="match-intro">
+            <h2 th:text="${item.title}">Found item</h2>
+            <p>
+                <strong>Category:</strong>
+                <span th:text="${item.category}">Category</span>
+            </p>
+            <p>
+                <strong>Found at:</strong>
+                <span th:text="${item.location}">Location</span>
+            </p>
+        </div>
+
+        <form th:action="@{/claim/{id}(id=${item.id})}"
+              th:object="${claim}" method="post">
+
+            <label for="claimantName">Your name</label>
+            <input id="claimantName" type="text"
+                   th:field="*{claimantName}"
+                   placeholder="Enter your name" required>
+
+            <label for="identifyingDetails">How can you identify this item as yours?</label>
+            <textarea id="identifyingDetails"
+                      th:field="*{identifyingDetails}"
+                      rows="5"
+                      placeholder="Describe private identifying details that are not shown in the public report."
+                      required></textarea>
+
+            <button type="submit" class="button button-brass">
+                Submit Ownership Claim
+            </button>
+        </form>
+
+        <p><a th:href="@{/found}">Back to Found Items</a></p>
+    </article>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

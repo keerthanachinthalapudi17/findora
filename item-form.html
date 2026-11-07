@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Item | Findora</title>
+    <link rel="stylesheet" th:href="@{/css/findora.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header(${status == 'Lost' ? 'lost' : 'found'})}"></div>
+
+<main class="holding">
+    <article class="holding-card">
+
+        <p class="eyebrow eyebrow-ink">SRM University AP · Findora</p>
+
+        <h1 th:text="${status == 'Lost' ? 'Report a Lost Item' : 'Report a Found Item'}">
+            Report Item
+        </h1>
+
+        <p class="lede lede-ink">
+            Provide the details below to help reconnect an item with its owner.
+        </p>
+
+        <form th:action="@{${status == 'Lost' ? '/report/lost' : '/report/found'}}"
+              th:object="${item}" method="post">
+
+            <label for="title">Item name</label>
+            <input id="title" type="text" th:field="*{title}"
+                   placeholder="Example: Black Dell laptop" required>
+
+            <label for="category">Category</label>
+            <select id="category" th:field="*{category}" required>
+                <option value="">Select category</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Cards">Cards</option>
+                <option value="Stationery">Stationery</option>
+                <option value="Personal belongings">Personal belongings</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="colour">Item colour</label>
+            <input id="colour" type="text" th:field="*{colour}"
+                   placeholder="Example: Black, silver, blue" required>
+
+            <label for="itemDate"
+                   th:text="${status == 'Lost' ? 'Date you lost the item' : 'Date you found the item'}">
+                Item date
+            </label>
+            <input id="itemDate" type="date" th:field="*{itemDate}" required>
+
+            <label for="description">Description</label>
+            <textarea id="description" th:field="*{description}"
+                      placeholder="Describe the item and identifying details..."
+                      rows="4" required></textarea>
+
+            <label for="location">Campus location</label>
+            <input id="location" type="text" th:field="*{location}"
+                   placeholder="Example: Central Library" required>
+
+            <button type="submit" class="button button-brass">
+                Submit Report
+            </button>
+
+        </form>
+
+        <p><a th:href="@{/}">Back to homepage</a></p>
+
+    </article>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

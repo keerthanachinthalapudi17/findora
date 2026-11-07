@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(${heading} + ' · Findora')}"></head>
+<body>
+	<a class="skip-link" href="#content">Skip to content</a>
+	<div th:replace="~{fragments/header :: header(${active})}"></div>
+
+	<main id="content" class="holding">
+		<article class="holding-card">
+			<p class="eyebrow eyebrow-ink">Findora · next step</p>
+			<h1 th:text="${heading}">Section</h1>
+			<p class="lede lede-ink" th:text="${message}">This part of the site is next.</p>
+			<a class="button button-ink" th:href="@{/}">Back to homepage</a>
+		</article>
+	</main>
+
+	<div th:replace="~{fragments/footer :: footer}"></div>
+	<script th:src="@{/js/findora.js}"></script>
+</body>
+</html>
