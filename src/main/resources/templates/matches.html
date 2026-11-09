@@ -1,151 +1,138 @@
 
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Possible Matches | Findora</title>
-    <link rel="stylesheet" th:href="@{/css/style.css}">
-    <style>
-        .matches-page {
-            max-width: 950px;
-            margin: 55px auto;
-            padding: 0 22px;
-        }
 
-        .match-intro {
-            background: #f5f0e6;
-            border: 1px solid #dfd3bd;
-            border-radius: 14px;
-            padding: 25px;
-            margin: 22px 0;
-        }
+<head th:replace="~{fragments/head :: head('Possible Matches | Findora · SRM University AP')}"></head>
 
-        .match-card {
-            background: #fff;
-            border: 1px solid #e5dccb;
-            border-radius: 14px;
-            padding: 22px;
-            margin: 18px 0;
-            box-shadow: 0 5px 18px rgba(25, 35, 50, 0.05);
-        }
-
-        .match-score {
-            display: inline-block;
-            background: #f1e4c7;
-            color: #76551d;
-            padding: 8px 13px;
-            border-radius: 20px;
-            font-weight: bold;
-        }
-
-        .match-explanation {
-            color: #536071;
-            margin-top: 12px;
-        }
-
-        .match-links {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            margin-top: 25px;
-        }
-
-        .match-links a {
-            color: #17263d;
-            font-weight: 600;
-        }
-
-        .empty-matches {
-            background: #f8f5ee;
-            padding: 25px;
-            border-radius: 12px;
-            margin-top: 20px;
-        }
-    </style>
-</head>
 <body>
 
-<div th:replace="~{fragments/header :: header('lost')}"></div>
+    <a class="skip-link" href="#content">Skip to content</a>
 
-<main class="matches-page">
+    <div th:replace="~{fragments/header :: header('lost')}"></div>
 
-    <p class="eyebrow eyebrow-ink">FINDORA · INTELLIGENT MATCHING</p>
+    <main id="content" class="matches-page">
 
-    <h1>Possible Matches</h1>
+        <section class="matches-hero">
+            <p class="eyebrow eyebrow-ink">Findora · Intelligent Matching</p>
 
-    <p class="lede lede-ink">
-        Findora has compared your lost item with reported found items
-        to identify possible matches.
-    </p>
+            <h1>Possible Matches</h1>
 
-    <section class="match-intro">
-        <h2>Your Lost Item</h2>
+            <p class="matches-lede">
+                Finding what belongs to you, one possible match at a time.
+                We've compared your lost-item report with found items
+                reported across the campus.
+            </p>
+        </section>
 
-        <h3 th:text="${lostItem.title}">Lost item name</h3>
+        <section class="match-intro">
+            <div class="match-section-label">Your report</div>
 
-        <p>
-            <strong>Category:</strong>
-            <span th:text="${lostItem.category}">Category</span>
-        </p>
+            <h2>Your Lost Item</h2>
 
-        <p>
-            <strong>Last seen at:</strong>
-            <span th:text="${lostItem.location}">Location</span>
-        </p>
-    </section>
+            <h3 th:text="${lostItem.title}">Lost item name</h3>
 
-    <h2>Matching Found Items</h2>
+            <div class="match-detail-grid">
+                <div class="match-detail">
+                    <span>Category</span>
+                    <strong th:text="${lostItem.category}">Category</strong>
+                </div>
 
-    <div th:if="${#lists.isEmpty(matches)}" class="empty-matches">
-        <h3>No close matches found yet</h3>
-        <p>
-            Don't worry. New found-item reports may appear later.
-            Check the Found Items page again.
-        </p>
-        <a th:href="@{/found}">Browse all found items</a>
-    </div>
+                <div class="match-detail">
+                    <span>Last seen at</span>
+                    <strong th:text="${lostItem.location}">Location</strong>
+                </div>
+            </div>
+        </section>
 
-    <div th:each="match : ${matches}" class="match-card">
+        <section class="matching-results">
 
-        <span class="match-score"
-              th:text="${match.score + '% match'}">
-            75% match
-        </span>
+            <div class="matches-heading">
+                <div>
+                    <p class="eyebrow eyebrow-ink">Search results</p>
+                    <h2>Matching Found Items</h2>
+                </div>
+                <p class="matches-subtitle">
+                    Possible matches are ranked by their similarity to your report.
+                </p>
+            </div>
 
-        <h3 th:text="${match.item.title}">Found item name</h3>
+            <div th:if="${#lists.isEmpty(matches)}" class="empty-matches">
+                <div class="empty-icon" aria-hidden="true">⌕</div>
+                <h3>No close matches found yet</h3>
+                <p>
+                    Don't worry. New found-item reports may appear later.
+                    Check the Found Items page again.
+                </p>
+                <a class="button button-brass" th:href="@{/found}">
+                    Browse Found Items
+                </a>
+            </div>
 
-        <p>
-            <strong>Category:</strong>
-            <span th:text="${match.item.category}">Category</span>
-        </p>
+            <div class="match-results-grid">
 
-        <p>
-            <strong>Found at:</strong>
-            <span th:text="${match.item.location}">Location</span>
-        </p>
+                <article th:each="match : ${matches}" class="match-card">
 
-        <p>
-            <strong>Description:</strong>
-            <span th:text="${match.item.description}">Description</span>
-        </p>
+                    <div class="match-card-top">
+                        <span class="match-label">Possible match</span>
 
-        <p class="match-explanation"
-           th:text="${match.explanation}">
-            Why this item matched
-        </p>
+                        <span class="match-score"
+                              th:text="${match.score + '% match'}">
+                            75% match
+                        </span>
+                    </div>
 
-    </div>
+                    <h3 th:text="${match.item.title}">
+                        Found item name
+                    </h3>
 
-    <div class="match-links">
-        <a th:href="@{/lost}">Back to Lost Items</a>
-        <a th:href="@{/found}">Browse Found Items</a>
-        <a th:href="@{/}">Home</a>
-    </div>
+                    <div class="match-detail-grid">
 
-</main>
+                        <div class="match-detail">
+                            <span>Category</span>
+                            <strong th:text="${match.item.category}">
+                                Category
+                            </strong>
+                        </div>
 
-<div th:replace="~{fragments/footer :: footer}"></div>
+                        <div class="match-detail">
+                            <span>Found at</span>
+                            <strong th:text="${match.item.location}">
+                                Location
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    <div class="match-description">
+                        <span>Description</span>
+                        <p th:text="${match.item.description}">
+                            Found item description
+                        </p>
+                    </div>
+
+                    <div class="match-explanation">
+                        <strong>Why this matched</strong>
+                        <p th:text="${match.explanation}">
+                            Match explanation
+                        </p>
+                    </div>
+
+                </article>
+
+            </div>
+        </section>
+
+        <nav class="match-navigation" aria-label="Match page navigation">
+            <a th:href="@{/lost}">Back to Lost Items</a>
+            <a th:href="@{/found}">Browse Found Items</a>
+            <a th:href="@{/}">Home</a>
+        </nav>
+
+    </main>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+
+    <script th:src="@{/js/findora.js}"></script>
 
 </body>
 </html>
