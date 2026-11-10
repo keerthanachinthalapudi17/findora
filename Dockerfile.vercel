@@ -1,0 +1,17 @@
+
+FROM eclipse-temurin:21-jdk
+
+WORKDIR /app
+
+COPY .mvn/ .mvn/
+COPY mvnw pom.xml ./
+
+RUN chmod +x mvnw
+
+COPY src ./src
+
+RUN ./mvnw -DskipTests package
+
+ENV PORT=80
+
+CMD ["sh", "-c", "java -Dserver.port=${PORT:-80} -jar target/*.jar"]
